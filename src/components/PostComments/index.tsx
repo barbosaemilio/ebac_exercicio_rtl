@@ -75,16 +75,17 @@ const PostComments = () => {
     <CommentsContainer>
       <CommentForm onSubmit={handleSubmit}>
         <CommentInput
+          data-testid="comment-input"
           type="text"
           value={newComment}
           onChange={(e: React.ChangeEvent<HTMLInputElement>) => setNewComment(e.target.value)}
           placeholder="Adicione um comentário..."
         />
-        <CommentButton type="submit">Comentar</CommentButton>
+        <CommentButton data-testid="comment-button" type="submit">Comentar</CommentButton>
       </CommentForm>
       <CommentList>
         {comments.map((comment, index) => (
-          <CommentItem key={index}>{comment}</CommentItem>
+          <CommentItem data-testid="comment-item" key={index}>{comment}</CommentItem>
         ))}
       </CommentList>
     </CommentsContainer>
